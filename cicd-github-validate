@@ -1,0 +1,16 @@
+(venv) theia:ci-cd-final-project$ gh run view 47584802928 --verbose
+
+✓ main CI workflow · 47584802928
+Triggered via push about 7 minutes ago
+
+JOBS
+✓ build in 20s (ID 145877224022)
+  ✓ Set up job
+  ✓ Initialize containers
+  ✓ Checkout
+  ✓ Install dependencies
+  ✓ Lint with flake 8
+  ✓ Run unit tests with nose
+  ✓ Post Checkout
+  ✓ Stop containers
+  ✓ Complete job
