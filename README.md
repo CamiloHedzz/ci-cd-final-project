@@ -1,6 +1,10 @@
-#  CI/CD Tools and Practices Final Project Template.
+# CI/CD Final Project
 
-This repository contains the template to be used for the Final Project for the Coursera course **CI/CD Tools and Practices**.
+Final project for IBM's CI/CD Tools and Practices course.
+
+This project uses GitHub Actions for linting and unit testing,
+and Tekton on OpenShift for workspace cleanup, source cloning,
+quality checks, tests, container image builds, and deployment.
 
 ## Usage
 
