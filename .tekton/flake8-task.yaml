@@ -1,0 +1,59 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"tekton.dev/v1beta1","kind":"Task","metadata":{"annotations":{"tekton.dev/categories":"Code Quality","tekton.dev/displayName":"flake8","tekton.dev/pipelines.minVersion":"0.12.1","tekton.dev/platforms":"linux/amd64","tekton.dev/tags":"python, flake8, linter"},"labels":{"app.kubernetes.io/version":"0.1"},"name":"flake8","namespace":"sn-labs-juanhernan20"},"spec":{"description":"This task will run flake8 on the provided input.","params":[{"default":"docker.io/alpine/flake8@sha256:bb280bf2af4a434be912f25bbcb6c79ea4d735ed3c8e259f96c405998920871f","description":"The container image with flake8","name":"image"},{"default":".","description":"The path to the module which should be analysed by flake8","name":"path","type":"string"},{"default":"requirements.txt","description":"The name of the requirements file inside the source location","name":"requirements_file"},{"default":[],"description":"The arguments to pass to the flake8 CLI.","name":"args","type":"array"}],"steps":[{"args":["$(params.args)"],"image":"$(params.image)","name":"flake8","script":"export HOME=/tmp/python\nexport PATH=$PATH:/tmp/python/.local/bin\nif [ -n \"$(params.requirements_file)\" ] \u0026\u0026 [ -e \"$(params.requirements_file)\" ];then\n    python -mpip install --user -r $(params.requirements_file)\nfi\nflake8 $@ $(params.path)\n","workingDir":"$(workspaces.source.path)"}],"workspaces":[{"name":"source"}]}}
+    tekton.dev/categories: Code Quality
+    tekton.dev/displayName: flake8
+    tekton.dev/pipelines.minVersion: 0.12.1
+    tekton.dev/platforms: linux/amd64
+    tekton.dev/tags: python, flake8, linter
+  creationTimestamp: "2026-12-06T00:34:00Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/version: "0.1"
+  name: flake8
+  namespace: sn-labs-juanhernan20
+  resourceVersion: "3168118779"
+  uid: 09ca774b-7ded-4093-aed3-34346f34f933
+spec:
+  description: This task will run flake8 on the provided input.
+  params:
+  - default: docker.io/alpine/flake8@sha256:bb280bf2af4a434be912f25bbcb6c79ea4d735ed3c8e259f96c405998920871f
+    description: The container image with flake8
+    name: image
+    type: string
+  - default: .
+    description: The path to the module which should be analysed by flake8
+    name: path
+    type: string
+  - default: requirements.txt
+    description: The name of the requirements file inside the source location
+    name: requirements_file
+    type: string
+  - default: []
+    description: The arguments to pass to the flake8 CLI.
+    name: args
+    type: array
+  steps:
+  - args:
+    - $(params.args)
+    computeResources: {}
+    image: $(params.image)
+    name: flake8
+    script: |
+      set -eu
+      export HOME=/tmp/python
+      export PATH="$HOME/.local/bin:$PATH"
+
+      python -m pip install --user --upgrade pip
+
+      if [ -n "$(params.requirements_file)" ] && [ -e "$(params.requirements_file)" ]; then
+          python -m pip install --user -r "$(params.requirements_file)"
+      fi
+
+      flake8 "$@" "$(params.path)"
+    workingDir: $(workspaces.source.path)
+  workspaces:
+  - name: source
